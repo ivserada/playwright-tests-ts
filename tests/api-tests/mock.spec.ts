@@ -1,15 +1,15 @@
 import { test, expect } from "@playwright/test";
 
-test("fruits list is replaced with mocked fruits", async ({ page }) => {
+test("fruits list is replaced with vegetables", async ({ page }) => {
   await page.route("**/api/v1/fruits", (route) =>
     route.fulfill({
       status: 200,
       contentType: "application/json",
       body: JSON.stringify([
-        { name: "Apple", id: 1 },
-        { name: "Banana", id: 2 },
-        { name: "Cherry", id: 3 },
-        { name: "Mango", id: 4 },
+        { name: "Carrot", id: 1 },
+        { name: "Potato", id: 2 },
+        { name: "Cucumber", id: 3 },
+        { name: "Broccoli", id: 4 },
       ]),
     })
   );
@@ -18,10 +18,10 @@ test("fruits list is replaced with mocked fruits", async ({ page }) => {
 
   const items = page.locator("li");
   await expect(items).toHaveCount(4);
-  await expect(items.nth(0)).toHaveText("Apple");
-  await expect(items.nth(1)).toHaveText("Banana");
-  await expect(items.nth(2)).toHaveText("Cherry");
-  await expect(items.nth(3)).toHaveText("Mango");
+  await expect(items.nth(0)).toHaveText("Carrot");
+  await expect(items.nth(1)).toHaveText("Potato");
+  await expect(items.nth(2)).toHaveText("Cucumber");
+  await expect(items.nth(3)).toHaveText("Broccoli");
 });
 
 test("api returns 404 and the list is not rendered", async ({ page }) => {
