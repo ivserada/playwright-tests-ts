@@ -32,10 +32,13 @@ export default defineConfig({
       use: { baseURL: "https://www.saucedemo.com" },
     },
     // ДЗ 21: тесты problem-tests в сохранённом состоянии problem_user.
-    // Порядок важен: setup-problem (выше по списку) выполняется раньше и
-    // создаёт problem-user-state.json (Playwright запускает проекты по порядку).
+    // Порядок гарантирован dependencies: setup-problem выполняется первым и
+    // создаёт problem-user-state.json; при его падении problem-tests будут
+    // skipped, а не падать с ошибкой "storageState file not found".
+    // Корректно работает и отдельный запуск: npx playwright test --project problem-tests
     {
       name: "problem-tests",
+      dependencies: ["setup-problem"],
       testMatch: "tests/problem/**",
       use: {
         baseURL: "https://www.saucedemo.com",
