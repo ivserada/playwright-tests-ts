@@ -1,4 +1,9 @@
+import { existsSync } from "node:fs";
 import { defineConfig } from "@playwright/test";
+
+if (existsSync(".env")) {
+  process.loadEnvFile(".env");
+}
 
 export default defineConfig({
   testDir: "./tests",
@@ -22,7 +27,13 @@ export default defineConfig({
     {
       name: "default",
       testMatch: ["tests/**/*.spec.ts", "tests/**/*.spec.js"],
-      testIgnore: ["tests/auth/**", "tests/problem/**"],
+      testIgnore: ["tests/auth/**", "tests/problem/**", "tests/hw25/**"],
+    },
+    // ДЗ 26: тесты SauceDemo (E2E заказ + негативная авторизация).
+    {
+      name: "hw25",
+      testMatch: "tests/hw25/**/*.spec.ts",
+      use: { baseURL: "https://www.saucedemo.com" },
     },
     // ДЗ 21: setup-проект — логинит problem_user и сохраняет сессию.
     {
