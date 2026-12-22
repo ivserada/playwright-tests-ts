@@ -14,7 +14,9 @@ export class CartPage {
   }
 
   async removeProduct(productName: string) {
-    const item = this.page.locator('[data-test="cart-list"] [data-test="inventory-item"]').filter({ has: this.page.getByText(productName, { exact: true }) });
+    const item = this.page
+      .locator('[data-test="cart-list"] [data-test="inventory-item"]')
+      .filter({ has: this.page.getByText(productName, { exact: true }) });
     await item.getByRole("button", { name: "Remove" }).click();
     await expect(item).toHaveCount(0);
   }

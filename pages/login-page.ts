@@ -12,7 +12,11 @@ export class LoginPage {
     await this.page.getByRole("textbox", { name: "Username" }).fill(username);
     await this.page.getByPlaceholder("Password").fill(password);
     await this.page.getByRole("button", { name: "Login", exact: true }).click();
-    await expect(this.page.getByRole("button", { name: "Login", exact: true }).or(this.page.locator('[data-test="title"]'))).toBeVisible();
+    await expect(
+      this.page
+        .getByRole("button", { name: "Login", exact: true })
+        .or(this.page.locator('[data-test="title"]')),
+    ).toBeVisible();
   }
 
   async expectErrorMessage(message: string) {

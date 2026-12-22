@@ -4,7 +4,9 @@ export class CheckoutOverviewPage {
   constructor(private page: Page) {}
 
   async expectOrderDetails(productNames: string[]) {
-    const orderItems = this.page.locator('[data-test="checkout-summary-container"] [data-test="inventory-item"]');
+    const orderItems = this.page.locator(
+      '[data-test="checkout-summary-container"] [data-test="inventory-item"]',
+    );
     await expect(orderItems).toHaveCount(productNames.length);
 
     for (const productName of productNames) {
@@ -14,8 +16,12 @@ export class CheckoutOverviewPage {
 
     await expect(this.page.locator('[data-test="payment-info-value"]')).toBeVisible();
     await expect(this.page.locator('[data-test="shipping-info-value"]')).toBeVisible();
-    await expect(this.page.locator('[data-test="subtotal-label"]')).toContainText(/Item total: \$\d+\.\d{2}/);
-    await expect(this.page.locator('[data-test="total-label"]')).toContainText(/Total: \$\d+\.\d{2}/);
+    await expect(this.page.locator('[data-test="subtotal-label"]')).toContainText(
+      /Item total: \$\d+\.\d{2}/,
+    );
+    await expect(this.page.locator('[data-test="total-label"]')).toContainText(
+      /Total: \$\d+\.\d{2}/,
+    );
   }
 
   async finishOrder() {

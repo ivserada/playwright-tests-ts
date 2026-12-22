@@ -7,12 +7,16 @@ export class InventoryPage {
     await expect(this.page.locator('[data-test="inventory-list"]')).toBeVisible();
 
     for (const productName of productNames) {
-      const item = this.page.locator('[data-test="inventory-item"]').filter({ has: this.page.getByText(productName, { exact: true }) });
+      const item = this.page
+        .locator('[data-test="inventory-item"]')
+        .filter({ has: this.page.getByText(productName, { exact: true }) });
       await item.getByRole("button", { name: "Add to cart" }).click();
       await expect(item.getByRole("button", { name: "Remove" })).toBeVisible();
     }
 
-    await expect(this.page.locator('[data-test="shopping-cart-badge"]')).toHaveText(String(productNames.length));
+    await expect(this.page.locator('[data-test="shopping-cart-badge"]')).toHaveText(
+      String(productNames.length),
+    );
   }
 
   async openCart() {
